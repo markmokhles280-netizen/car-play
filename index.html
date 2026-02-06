@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peugeot 3008 i-Cockpit Media</title>
+    <style>
+        /* ستايل رياضي باللون الأسود والأحمر ليناسب مقصورة البيجو */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to bottom, #1a1a1a, #0d0d0d);
+            border-bottom: 2px solid #e60000;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; color: #e60000; text-transform: uppercase; }
+
+        .main-container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 10px;
+        }
+
+        /* تعديل مقاس الفيديو ليناسب شاشة العربية العريضة */
+        .video-box {
+            position: relative;
+            width: 100%;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            max-height: 70vh; /* عشان يفضل فيه مساحة للزراير تحت */
+            object-fit: contain;
+        }
+
+        .playlist {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            padding: 10px;
+        }
+
+        .video-card {
+            background: #1a1a1a;
+            border: 1px solid #e60000;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .video-card:active {
+            transform: scale(0.95);
+            background: #e60000;
+        }
+
+        .video-card.active {
+            background: #e60000;
+            box-shadow: 0 0 15px rgba(230, 0, 0, 0.5);
+        }
+
+        .instructions {
+            background: #1a1a1a;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Peugeot 3008 Media Player</h1>
+    </header>
+
+    <div class="main-container">
+        <div class="video-box">
+            <video id="player" controls autoplay>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                متصفحك لا يدعم الفيديو.
+            </video>
+        </div>
+
+        <div class="playlist" id="playlist">
+            <div class="video-card active" onclick="changeVideo('https://www.w3schools.com/html/mov_bbb.mp4', this)">فيديو تجريبي 1</div>
+            <div class="video-card" onclick="changeVideo('رابط_فيديو_مباشر_هنا.mp4', this)">فيديو 2</div>
+            <div class="video-card" onclick="changeVideo('رابط_فيديو_مباشر_هنا.mp4', this)">فيديو 3</div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        💡 <b>نصيحة للمبرمج:</b> عشان تشغل فيديوهاتك الخاصة، ارفع الفيديو على جوجل درايف (وخليه Public) أو أي سيرفر واستخدم "الرابط المباشر" في الكود فوق.
+    </div>
+
+    <script>
+        function changeVideo(url, element) {
+            const player = document.getElementById('player');
+            player.src = url;
+            player.play();
+
+            // تحديث الشكل النشط للزراير
+            document.querySelectorAll('.video-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
